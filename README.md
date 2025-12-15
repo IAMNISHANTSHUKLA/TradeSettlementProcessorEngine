@@ -11,6 +11,12 @@ In investment banking post-trade processing pipelines, trade settlement requires
 ## Architecture
 
 ### System Design
+🏦 Trade Settlement Processor Engine
+📄 Project Description	🧪 Prototype
+
+	
+
+Enterprise-grade, real-time trade settlement processing microservice designed to simulate post-trade investment banking workflows with exactly-once guarantees, auditability, and regulatory compliance.
 
 The Trade Settlement Processor implements a microservices architecture with event-driven processing, featuring:
 
@@ -541,3 +547,4 @@ This project is part of an academic portfolio demonstrating technical proficienc
 ---
 
 **Trade Settlement Processor Engine** - A production-ready solution for real-time financial transaction processing with bank-grade reliability and compliance.
+
