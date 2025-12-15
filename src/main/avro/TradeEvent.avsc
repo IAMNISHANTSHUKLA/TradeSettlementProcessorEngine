@@ -1,0 +1,72 @@
+{
+  "namespace": "com.ubs.tradesettlement.avro",
+  "type": "record",
+  "name": "TradeEvent",
+  "fields": [
+    {
+      "name": "eventId",
+      "type": "string",
+      "doc": "Unique identifier for the event"
+    },
+    {
+      "name": "tradeId",
+      "type": "string",
+      "doc": "Unique trade identifier"
+    },
+    {
+      "name": "counterpartyId",
+      "type": "string",
+      "doc": "Counterparty identifier"
+    },
+    {
+      "name": "instrumentId",
+      "type": "string",
+      "doc": "Financial instrument identifier"
+    },
+    {
+      "name": "quantity",
+      "type": "double",
+      "doc": "Trade quantity"
+    },
+    {
+      "name": "price",
+      "type": "double",
+      "doc": "Trade price"
+    },
+    {
+      "name": "currency",
+      "type": "string",
+      "doc": "Trade currency"
+    },
+    {
+      "name": "tradeDate",
+      "type": "string",
+      "doc": "Trade date in ISO format"
+    },
+    {
+      "name": "settlementDate",
+      "type": ["null", "string"],
+      "default": null,
+      "doc": "Settlement date in ISO format"
+    },
+    {
+      "name": "tradeType",
+      "type": {
+        "type": "enum",
+        "name": "TradeType",
+        "symbols": ["BUY", "SELL", "SHORT", "COVER"]
+      },
+      "doc": "Type of trade"
+    },
+    {
+      "name": "eventTimestamp",
+      "type": "string",
+      "doc": "Event creation timestamp"
+    },
+    {
+      "name": "correlationId",
+      "type": "string",
+      "doc": "Correlation ID for tracing"
+    }
+  ]
+}

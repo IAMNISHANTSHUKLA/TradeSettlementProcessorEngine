@@ -1,0 +1,108 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/trade_settlement
+    username: postgres
+    password: mynewpassword  # Fixed from 'datasouce' typo
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+
+  jpa:
+    hibernate:  # Fixed from 'hibernat' typo
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+        jdbc.batch_size: 50
+        order_inserts: true
+        order_updates: true
+    show-sql: false
+
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+    enabled: true
+
+  kafka:  # Fixed structure
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: trade-settlement-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: io.confluent.kafka.serializers.KafkaAvroDeserializer
+      properties:
+        schema.registry.url: http://localhost:8081
+        specific.avro.reader: true
+      max-poll-records: 500
+      fetch-max-wait-ms: 500
+      fetch-min-bytes: 1024
+
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: io.confluent.kafka.serializers.KafkaAvroSerializer
+      properties:
+        schema.registry.url: http://localhost:8081
+      compression-type: snappy
+      retries: 10
+      retry-backoff-ms: 100
+      batch-size: 16384
+      linger-ms: 5
+
+    listener:
+      type: batch
+      concurrency: 3
+      poll-timeout: 5000
+      batch-listener: true
+
+topics:
+  trade-events: trade-events
+  enriched-trades: enriched-trades
+  risk-validated-trades: risk-validated-trades
+  settled-trades: settled-trades
+  retry-topic: trade-events-retry
+  dead-letter-topic: trade-events-dlq
+
+processing:
+  batch-size: 100
+  max-retries: 3
+  retry-delay-ms: 1000
+
+backpressure:
+  max-queue-size: 10000
+  pause-consumer-threshold: 8000
+  resume-consumer-threshold: 2000
+
+risk:
+  credit-limit-default: 10000000.00
+  position-limit-default: 5000000.00
+  high-risk-counterparties:
+    - "COUNTERPARTY_RISKY_001"
+    - "COUNTERPARTY_RISKY_002"
+  validation-enabled: true
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+
+logging:
+  level:
+    com.ubs: INFO
+    org.springframework.kafka: WARN
+    org.hibernate.SQL: ERROR
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %logger{36} - %msg%n"
+  file:
+    name: logs/trade-settlement.log
+    pattern: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"

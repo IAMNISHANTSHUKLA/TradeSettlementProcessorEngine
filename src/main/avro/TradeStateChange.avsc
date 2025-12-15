@@ -1,0 +1,59 @@
+{
+  "namespace": "com.ubs.tradesettlement.avro",
+  "type": "record",
+  "name": "TradeStateChange",
+  "fields": [
+    {
+      "name": "eventId",
+      "type": "string",
+      "doc": "Unique identifier for the state change event"
+    },
+    {
+      "name": "tradeId",
+      "type": "string",
+      "doc": "Trade identifier"
+    },
+    {
+      "name": "fromState",
+      "type": ["null", "string"],
+      "default": null,
+      "doc": "Previous trade state"
+    },
+    {
+      "name": "toState",
+      "type": "string",
+      "doc": "New trade state"
+    },
+    {
+      "name": "changeReason",
+      "type": ["null", "string"],
+      "default": null,
+      "doc": "Reason for state change"
+    },
+    {
+      "name": "changedBy",
+      "type": ["null", "string"],
+      "default": null,
+      "doc": "User/system that initiated change"
+    },
+    {
+      "name": "changeTimestamp",
+      "type": "string",
+      "doc": "Timestamp of state change"
+    },
+    {
+      "name": "correlationId",
+      "type": "string",
+      "doc": "Correlation ID for tracing"
+    },
+    {
+      "name": "metadata",
+      "type": ["null", {
+        "type": "map",
+        "values": "string"
+      }],
+      "default": null,
+      "doc": "Additional metadata"
+    }
+  ]
+}

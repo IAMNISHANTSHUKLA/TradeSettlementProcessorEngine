@@ -1,0 +1,330 @@
+databaseChangeLog:
+  - changeSet:
+      id: 1
+      author: trade-settlement-team
+      changes:
+        - createTable:
+            tableName: trade
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: trade_id
+                  type: VARCHAR(50)
+                  constraints:
+                    nullable: false
+                    unique: true
+              - column:
+                  name: counterparty_id
+                  type: VARCHAR(50)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: instrument_id
+                  type: VARCHAR(50)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: quantity
+                  type: DECIMAL(20, 4)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: price
+                  type: DECIMAL(20, 6)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: notional_amount
+                  type: DECIMAL(20, 6)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: currency
+                  type: VARCHAR(3)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: trade_date
+                  type: TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: settlement_date
+                  type: TIMESTAMP
+              - column:
+                  name: trade_status
+                  type: VARCHAR(20)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: version
+                  type: BIGINT
+                  defaultValue: 0
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: TIMESTAMP
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+        - createIndex:
+            indexName: idx_trade_status
+            tableName: trade
+            columns:
+              - column:
+                  name: trade_status
+        - createIndex:
+            indexName: idx_trade_date
+            tableName: trade
+            columns:
+              - column:
+                  name: trade_date
+        - createIndex:
+            indexName: idx_counterparty_id
+            tableName: trade
+            columns:
+              - column:
+                  name: counterparty_id
+
+  - changeSet:
+      id: 2
+      author: trade-settlement-team
+      changes:
+        - createTable:
+            tableName: trade_state_transition
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: trade_id
+                  type: VARCHAR(50)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: from_state
+                  type: VARCHAR(20)
+              - column:
+                  name: to_state
+                  type: VARCHAR(20)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: transition_reason
+                  type: TEXT
+              - column:
+                  name: initiated_by
+                  type: VARCHAR(50)
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+        - createIndex:
+            indexName: idx_trade_state_trade_id
+            tableName: trade_state_transition
+            columns:
+              - column:
+                  name: trade_id
+
+  - changeSet:
+      id: 3
+      author: trade-settlement-team
+      changes:
+        - createTable:
+            tableName: outbox_event
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: aggregate_id
+                  type: VARCHAR(50)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: aggregate_type
+                  type: VARCHAR(50)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: event_type
+                  type: VARCHAR(100)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: payload
+                  type: JSONB
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: sent_at
+                  type: TIMESTAMP
+              - column:
+                  name: status
+                  type: VARCHAR(20)
+                  defaultValue: 'PENDING'
+                  constraints:
+                    nullable: false
+        - createIndex:
+            indexName: idx_outbox_status
+            tableName: outbox_event
+            columns:
+              - column:
+                  name: status
+        - createIndex:
+            indexName: idx_outbox_created_at
+            tableName: outbox_event
+            columns:
+              - column:
+                  name: created_at
+
+  - changeSet:
+      id: 4
+      author: trade-settlement-team
+      changes:
+        - createTable:
+            tableName: counterparty_risk_profile
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: counterparty_id
+                  type: VARCHAR(50)
+                  constraints:
+                    nullable: false
+                    unique: true
+              - column:
+                  name: credit_limit
+                  type: DECIMAL(20, 6)
+                  defaultValue: 10000000.00
+                  constraints:
+                    nullable: false
+              - column:
+                  name: current_exposure
+                  type: DECIMAL(20, 6)
+                  defaultValue: 0.00
+                  constraints:
+                    nullable: false
+              - column:
+                  name: risk_rating
+                  type: VARCHAR(10)
+                  defaultValue: 'MEDIUM'
+                  constraints:
+                    nullable: false
+              - column:
+                  name: is_active
+                  type: BOOLEAN
+                  defaultValue: true
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: TIMESTAMP
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+        - createIndex:
+            indexName: idx_counterparty_risk_active
+            tableName: counterparty_risk_profile
+            columns:
+              - column:
+                  name: is_active
+
+  - changeSet:
+      id: 5
+      author: trade-settlement-team
+      changes:
+        - createTable:
+            tableName: audit_log
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: entity_type
+                  type: VARCHAR(50)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: entity_id
+                  type: VARCHAR(50)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: action
+                  type: VARCHAR(50)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: previous_value
+                  type: JSONB
+              - column:
+                  name: new_value
+                  type: JSONB
+                  constraints:
+                    nullable: false
+              - column:
+                  name: performed_by
+                  type: VARCHAR(50)
+              - column:
+                  name: performed_at
+                  type: TIMESTAMP
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: ip_address
+                  type: VARCHAR(45)
+        - createIndex:
+            indexName: idx_audit_entity
+            tableName: audit_log
+            columns:
+              - column:
+                  name: entity_type
+              - column:
+                  name: entity_id
+        - createIndex:
+            indexName: idx_audit_performed_at
+            tableName: audit_log
+            columns:
+              - column:
+                  name: performed_at

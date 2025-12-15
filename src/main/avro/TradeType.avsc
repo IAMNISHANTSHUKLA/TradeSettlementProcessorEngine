@@ -1,0 +1,6 @@
+{
+  "namespace": "com.ubs.tradesettlement.avro",
+  "type": "enum",
+  "name": "TradeType",
+  "symbols": ["BUY", "SELL", "SHORT", "COVER"]
+}

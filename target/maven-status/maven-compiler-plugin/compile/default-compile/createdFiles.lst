@@ -1,0 +1,14 @@
+com\ubs\tradesettlement\domain\enums\TradeStatus$1.class
+com\ubs\tradesettlement\domain\entity\Trade$TradeBuilder.class
+com\ubs\tradesettlement\avro\TradeEvent$Builder.class
+com\ubs\tradesettlement\domain\enums\OutboxStatus.class
+com\ubs\tradesettlement\avro\TradeEvent.class
+com\ubs\tradesettlement\config\OpenTelemetryConfig.class
+com\ubs\tradesettlement\TradeSettlementApplication.class
+com\ubs\tradesettlement\config\KafkaConfig.class
+com\ubs\tradesettlement\domain\enums\TradeStatus.class
+com\ubs\tradesettlement\domain\entity\Trade.class
+com\ubs\tradesettlement\avro\TradeStateChange.class
+com\ubs\tradesettlement\avro\TradeType.class
+com\ubs\tradesettlement\avro\TradeStateChange$Builder.class
+com\ubs\tradesettlement\domain\enums\RiskRating.class
